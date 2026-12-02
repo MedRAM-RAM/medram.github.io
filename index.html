@@ -14,6 +14,12 @@
 <meta property="og:url" content="https://medram.win/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عين الفراغ">
 <style>
 :root{--fg:#f4ecff;--mut:#b9a8d9;--a:#ff4fd8;--b:#3ef0ff;--c:#ffd84a;--bg:#05030f}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,6 +58,8 @@ h1{font-size:clamp(52px,13vw,112px);line-height:1.35;padding:0 .1em .12em;font-w
   background:linear-gradient(120deg,#3ef0ff,#ff4fd8);box-shadow:0 0 0 0 rgba(255,79,216,.6),0 10px 40px rgba(255,79,216,.45);animation:pu 2s infinite}
 .go:hover{transform:scale(1.05)}
 @keyframes pu{70%{box-shadow:0 0 0 22px rgba(255,79,216,0),0 10px 40px rgba(255,79,216,.45)}}
+.inst{font:inherit;margin-top:18px;background:rgba(255,255,255,.06);color:var(--fg);border:1px solid rgba(62,240,255,.4);border-radius:999px;padding:9px 22px;cursor:pointer;font-size:14px}
+.inst:hover{border-color:var(--b);box-shadow:0 0 18px rgba(62,240,255,.35)}
 .big{font-size:clamp(60px,16vw,120px);font-weight:900;color:var(--fg);text-shadow:0 0 40px var(--a);font-variant-numeric:tabular-nums;line-height:1.1}
 .best{color:var(--c);margin:6px 0 24px;font-size:18px}
 .foot{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:16px;font-size:12px;z-index:6;color:var(--mut)}
@@ -86,6 +94,7 @@ h1{font-size:clamp(52px,13vw,112px);line-height:1.35;padding:0 .1em .12em;font-w
       <div><span>☄</span>الروح الذهبية تُبطئ الزمن</div>
     </div>
     <button class="go" id="play" type="button">ادخل الفراغ</button>
+    <div><button class="inst" id="inst" type="button" hidden>⤓ ثبّت اللعبة على جهازك</button></div>
   </div>
 </div>
 
@@ -123,15 +132,91 @@ const GL={p:sprite('rgba(255,79,216,1)'),b:sprite('rgba(62,240,255,1)'),y:sprite
 const glow=(s,X,Y,r,a=1)=>{x.globalAlpha=a;x.drawImage(s,X-r,Y-r,r*2,r*2);x.globalAlpha=1};
 
 // audio
-let AC,muted=false;try{muted=localStorage.getItem('void-mute')==='1'}catch(e){}
+// ===== audio: buses, sfx, generative ambient music =====
+let AC,BUS,muted=false;try{muted=localStorage.getItem('void-mute')==='1'}catch(e){}
 $('snd').textContent=muted?'🔇':'🔊';
+function initAudio(){
+  if(AC){if(AC.state==='suspended'&&!document.hidden)AC.resume();return}
+  try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  const master=AC.createGain();master.gain.value=muted?0:.9;
+  const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+  master.connect(comp).connect(AC.destination);
+  // reverb from synthetic impulse
+  const len=AC.sampleRate*3.5,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  const rev=AC.createConvolver();rev.buffer=ir;const revG=AC.createGain();revG.gain.value=.55;rev.connect(revG).connect(master);
+  // ping-pong-ish delay
+  const dl=AC.createDelay(2),fb=AC.createGain(),dlG=AC.createGain(),dlF=AC.createBiquadFilter();
+  dlF.type='lowpass';dlF.frequency.value=2400;fb.gain.value=.42;dlG.gain.value=.35;
+  dl.connect(dlF).connect(fb).connect(dl);dlF.connect(dlG).connect(master);dlG.connect(rev);
+  // music bus with a master filter (closes in slow-mo / game over)
+  const mus=AC.createGain();mus.gain.value=.0001;const mf=AC.createBiquadFilter();mf.type='lowpass';mf.frequency.value=5000;mf.Q.value=.7;
+  mus.connect(mf);mf.connect(master);mf.connect(rev);
+  const sfx=AC.createGain();sfx.gain.value=.8;sfx.connect(master);sfx.connect(rev);
+  BUS={master,rev,dl,mus,mf,sfx};
+  mus.gain.setTargetAtTime(.75,AC.currentTime,1.5);
+  Music.next=AC.currentTime+.1;setInterval(Music.tick,40);
+}
 function tone(f,d=.15,type='sine',v=.12,slide=0){
-  if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  if(muted||!AC)return;try{
   const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);
   if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f+slide),t+d);
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('snd').onclick=e=>{e.stopPropagation();muted=!muted;$('snd').textContent=muted?'🔇':'🔊';try{localStorage.setItem('void-mute',muted?'1':'0')}catch(e){}};
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(BUS.sfx);o.start(t);o.stop(t+d)}catch(e){}}
+$('snd').onclick=e=>{e.stopPropagation();muted=!muted;$('snd').textContent=muted?'🔇':'🔊';try{localStorage.setItem('void-mute',muted?'1':'0')}catch(e){}
+  initAudio();if(BUS)BUS.master.gain.setTargetAtTime(muted?0:.9,AC.currentTime,.15)};
 const SCALE=[0,3,5,7,10,12,15,17];
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+
+const Music={step:0,next:0,
+  // A minor, dark progression: Am  Fmaj7  Dm9  E(sus)  — chord tones as MIDI
+  chords:[[45,57,60,64,67],[41,57,60,64,69],[38,57,62,65,69],[40,56,59,64,71]],
+  tick(){
+    if(!AC||AC.state!=='running')return;
+    const playing=st==='play',inten=playing?Math.min(1,.35+level*.11):st==='menu'?.15:0;
+    const bpm=(playing?78+Math.min(level,10)*3.5:64)*(slow>0?.55:1),s16=60/bpm/4;
+    // master filter follows the mood
+    const cut=st==='over'?380:slow>0?700:st==='pause'?500:1200+inten*5200;
+    BUS.mf.frequency.setTargetAtTime(cut,AC.currentTime,.6);
+    while(Music.next<AC.currentTime+.15){
+      if(!muted)Music.play(Music.step,Music.next,s16,inten,playing);
+      Music.next+=s16;Music.step++;
+    }
+  },
+  voice(f,t,d,{type='sine',v=.1,a=.01,cut=0,det=0,to=BUS.mus,delay=0}){
+    const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;o.detune.value=det;
+    let n=o;if(cut){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(80,cut*.25),t+d);o.connect(fl);n=fl}
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    n.connect(g);g.connect(to);if(delay){const s=AC.createGain();s.gain.value=delay;g.connect(s).connect(BUS.dl)}
+    o.start(t);o.stop(t+d+.05);
+  },
+  play(i,t,s16,inten,playing){
+    const bar=Math.floor(i/16),pos=i%16,ch=Music.chords[Math.floor(bar/2)%4];
+    BUS.dl.delayTime.setValueAtTime(s16*3,t);
+    // pad: new chord every 2 bars, long swells of detuned saws
+    if(i%32===0)for(let k=1;k<ch.length;k++)for(const dt of[-9,8])
+      Music.voice(mtof(ch[k]),t,s16*36,{type:'sawtooth',v:.022,a:s16*10,cut:900+inten*900,det:dt});
+    // sub drone breathes on the root
+    if(pos===0)Music.voice(mtof(ch[0]-12),t,s16*16,{type:'sine',v:.16,a:s16*4});
+    // heartbeat pulse in play (faster, stronger when on last life)
+    if(playing&&(pos===0||pos===3||(lives===1&&(pos===8||pos===11)))){
+      const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.18);
+      g.gain.setValueAtTime(pos%8?.22:.32,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(BUS.mus);o.start(t);o.stop(t+.3)}
+    // arpeggio: density rises with level
+    const pat=[1,3,2,4,3,1,4,2],dens=playing?.35+inten*.6:.18;
+    if(Math.random()<dens&&(pos%2===0||inten>.6)){
+      const nt=ch[pat[(i>>(inten>.6?0:1))%8]]+12+(Math.random()<inten*.3?12:0);
+      Music.voice(mtof(nt),t,s16*3,{type:'triangle',v:.05+inten*.03,cut:2600+inten*3000,delay:.5});
+    }
+    // glassy bells, rare and high
+    if(pos===8&&Math.random()<.45){const nt=ch[1+Math.floor(Math.random()*4)]+24;
+      Music.voice(mtof(nt),t,s16*14,{type:'sine',v:.035,a:.005,delay:.7});Music.voice(mtof(nt)*2.01,t,s16*6,{type:'sine',v:.012,a:.005})}
+    // airy noise hat at higher intensity
+    if(playing&&inten>.55&&pos%4===2){const b=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*(1-k/d.length);
+      const s=AC.createBufferSource(),hp=AC.createBiquadFilter(),g=AC.createGain();hp.type='highpass';hp.frequency.value=7000;g.gain.value=.05;s.buffer=b;s.connect(hp).connect(g).connect(BUS.mus);s.start(t)}
+  }
+};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,initAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?AC.suspend():AC.resume()});
 
 // state
 let st='menu',P,tail,orbs,eyes,parts,rings,floats,score,lives,level,combo,comboT,pulseCD,slow,shake,inv,spawnT,eatenLvl,best=0,hue=280,time=0;
@@ -386,6 +471,12 @@ function loop(n){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play')st='pause'});
 requestAnimationFrame(loop);
+
+// PWA: offline service worker + install prompt
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('inst').hidden=true};
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
 })();
 </script>
 </body>
