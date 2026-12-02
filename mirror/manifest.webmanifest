@@ -1,0 +1,20 @@
+{
+  "id": "/mirror/",
+  "name": "خلف المرآة — MedRAM",
+  "short_name": "خلف المرآة",
+  "description": "لعبة ألغاز غريبة: تتحكّم بروحٍ وظلّها المعكوس في آنٍ واحد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/mirror/?source=pwa",
+  "scope": "/mirror/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0a0614",
+  "theme_color": "#0a0614",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

@@ -1,7 +1,9 @@
 // Offline cache for "عين الفراغ". Bump VERSION when shipping changes.
-const VERSION = 'void-v2';
+const VERSION = 'void-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg',
-  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png'];
+  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png',
+  '/mirror/', '/mirror/logic.js', '/mirror/levels.js', '/mirror/manifest.webmanifest', '/mirror/icon.svg',
+  '/mirror/icon-192.png', '/mirror/icon-512.png', '/mirror/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -16,9 +18,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   // Pages: network first so updates arrive, cache as offline fallback.
   if (req.mode === 'navigate') {
+    const page = url.pathname.startsWith('/mirror') ? '/mirror/' : '/';
     e.respondWith(fetch(req).then(r => {
-      const copy = r.clone(); caches.open(VERSION).then(c => c.put('/', copy)); return r;
-    }).catch(() => caches.match('/')));
+      const copy = r.clone(); caches.open(VERSION).then(c => c.put(page, copy)); return r;
+    }).catch(() => caches.match(page)));
     return;
   }
   // Assets: cache first, refresh in background.

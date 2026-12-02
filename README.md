@@ -8,3 +8,4 @@ Personal site of MedRAM, served by GitHub Pages at https://medram.win.
 - In Settings › Pages set **Source** to **GitHub Actions** and enable **Enforce HTTPS**.
 - Generative ambient soundtrack (Web Audio, no audio files) that reacts to level, slow-motion, last life and game over.
 - Installable PWA: `manifest.webmanifest`, icons in `icons/`, offline cache in `sw.js` (bump `VERSION` there when shipping changes).
+- `/mirror/` — «خلف المرآة» (Behind the Mirror): a 20-level puzzle game. You move a spirit and its mirrored shadow at once; both must reach their goals together. Mechanics: walls, voids, plates→doors across the mirror, inverters (mirror cracks: movement copies instead of mirrors), pushable stones that fill voids. Game rules live in `mirror/logic.js`; `mirror/levels.js` holds the levels, each with its optimal move count (`par`) found by the BFS solver `MirrorLogic.solve`. Verify new levels with it before shipping.
