@@ -173,7 +173,7 @@ function frame(n){const t=n/1000;b.setTransform(D,0,0,D,0,0);
   b.globalAlpha=1;for(const A of arts)art(A,t);
   if(!still)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('y').textContent=AR(new Date().getFullYear());
 // ---- PWA ----
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('inst').hidden=false});
