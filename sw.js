@@ -1,5 +1,5 @@
 // Offline cache for the MedRAM games hub, عين الفراغ and خلف المرآة. Bump VERSION when shipping changes.
-const VERSION = 'void-v5';
+const VERSION = 'void-v6';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/void/', '/void/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png',
   '/mirror/', '/mirror/logic.js', '/mirror/levels.js', '/mirror/manifest.webmanifest', '/mirror/icon.svg',

@@ -99,7 +99,7 @@ const T=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a);
 // ===== Game catalogue — to add a game, add one entry here (and an ART[...] drawing below, or use art:'soon').
 // Newest first. "new: true" shows a «جديدة» badge.
 const GAMES=[
-  {href:'/mirror/',title:'خلف المرآة',tag:'ألغاز · ٢٠ مرحلة',art:'mirror',new:true,
+  {href:'/mirror/',title:'خلف المرآة',tag:'ألغاز · 20 مرحلة',art:'mirror',new:true,
    desc:'تتحكّم بروحٍ وظلّها المعكوس في آنٍ واحد، وعليكما الوصول معاً. هوّات وأبواب وشقوق… وهمسات.',
    c1:'#8f7bff',glow:'rgba(143,123,255,.3)',btn:'linear-gradient(90deg,#ffc56b,#ff7ab6,#8f7bff)',
    bg:'radial-gradient(circle at 30% 25%,rgba(255,190,100,.28),transparent 50%),radial-gradient(circle at 80% 70%,rgba(110,100,255,.35),transparent 55%),linear-gradient(160deg,#1c0f26,#080a26)'},
@@ -108,7 +108,7 @@ const GAMES=[
    c1:'#ff4fd8',glow:'rgba(255,79,216,.28)',btn:'linear-gradient(90deg,#3ef0ff,#ff4fd8)',
    bg:'radial-gradient(circle at 70% 25%,rgba(255,60,120,.35),transparent 55%),linear-gradient(160deg,#1b0926,#06020e)'},
 ];
-const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AR=n=>String(n);
 const box=document.getElementById('games');box.innerHTML='';
 for(const g of GAMES){const a=document.createElement('a');a.className='g';a.href=g.href;a.setAttribute('aria-label','العب '+g.title);
   a.style.cssText=`--c1:${g.c1};--glow:${g.glow};--btn:${g.btn};--bgc:${g.bg}`;

@@ -90,7 +90,7 @@ body.touch .foot{display:none}
 <canvas id="c"></canvas>
 
 <div class="top">
-  <div class="ttl"><small id="lvn">اللغز ١</small><b id="lvt">الانعكاس</b></div>
+  <div class="ttl"><small id="lvn">اللغز 1</small><b id="lvt">الانعكاس</b></div>
   <div class="tools">
     <button class="ib" id="bUndo" type="button" title="تراجع (Z)" aria-label="تراجع">↶</button>
     <button class="ib" id="bReset" type="button" title="إعادة (R)" aria-label="إعادة">⟲</button>
@@ -153,7 +153,7 @@ body.touch .foot{display:none}
 <script>
 (()=>{
 const $=id=>document.getElementById(id),ML=window.MirrorLogic,LV=window.MIRROR_LEVELS;
-const cv=$('c'),x=cv.getContext('2d'),TAU=Math.PI*2,AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const cv=$('c'),x=cv.getContext('2d'),TAU=Math.PI*2,AR=n=>String(n);
 const R=(a,b)=>a+Math.random()*(b-a),ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 

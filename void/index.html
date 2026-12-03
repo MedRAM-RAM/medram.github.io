@@ -260,7 +260,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'){e.preventD
   if(e.code==='KeyP'||e.code==='Escape'){if(st==='play')st='pause';else if(st==='pause')st='play'}});
 addEventListener('keyup',e=>keys[e.code]=false);
 
-function start(){reset();st='play';$('start').classList.add('hide');$('over').classList.add('hide');tone(220,.4,'triangle',.1,440);toast('المستوى ١')}
+function start(){reset();st='play';$('start').classList.add('hide');$('over').classList.add('hide');tone(220,.4,'triangle',.1,440);toast('المستوى 1')}
 $('play').onclick=start;$('again').onclick=start;
 function die(){
   st='over';if(score>best){best=score;try{localStorage.setItem('void-best',best)}catch(e){}}
@@ -268,7 +268,7 @@ function die(){
   setTimeout(()=>$('over').classList.remove('hide'),700);
   tone(200,1.2,'sawtooth',.1,-170);burst(P.x,P.y,80,GL.p,8);
 }
-const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AR=n=>String(n);
 
 // update
 function update(dt){
