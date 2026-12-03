@@ -39,20 +39,24 @@ h1{margin:clamp(18px,5vh,56px) 0 10px;text-align:center;font-size:clamp(46px,11v
 @keyframes sh{to{background-position:100% 0}}
 .lead{text-align:center;color:var(--mut);max-width:520px;line-height:1.9;font-size:clamp(14px,3.6vw,17px);margin-bottom:clamp(22px,5vh,48px)}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px;width:min(980px,100%)}
-a.g{position:relative;display:block;border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;min-height:340px;
+a.g,.g{position:relative;display:block;border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;min-height:340px;
   border:1px solid rgba(255,255,255,.12);isolation:isolate;transition:transform .25s,border-color .25s,box-shadow .25s}
 a.g:hover,a.g:focus-visible{transform:translateY(-6px);outline:none}
-a.g.v{background:radial-gradient(circle at 70% 25%,rgba(255,60,120,.35),transparent 55%),linear-gradient(160deg,#1b0926,#06020e)}
-a.g.v:hover{border-color:#ff4fd8;box-shadow:0 20px 70px rgba(255,79,216,.28)}
-a.g.m{background:radial-gradient(circle at 30% 25%,rgba(255,190,100,.28),transparent 50%),radial-gradient(circle at 80% 70%,rgba(110,100,255,.35),transparent 55%),linear-gradient(160deg,#1c0f26,#080a26)}
-a.g.m:hover{border-color:#8f7bff;box-shadow:0 20px 70px rgba(143,123,255,.3)}
+a.g{background:var(--bgc)}
+a.g:hover,a.g:focus-visible{border-color:var(--c1);box-shadow:0 20px 70px var(--glow)}
+.g.soon-card{border-style:dashed;border-color:rgba(255,255,255,.18);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));min-height:220px;cursor:default}
+.g.soon-card:hover{transform:none;box-shadow:none}
+.g.soon-card .gi{background:none}
+.new{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;color:#160826;background:var(--btn);padding:3px 10px;border-radius:999px}
+.shead{width:min(980px,100%);display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px;padding:0 4px}
+.shead h3{font-size:15px;font-weight:700}.shead span{font-size:13px;color:var(--mut)}
 a.g canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .gi{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(0deg,rgba(5,2,12,.92),rgba(5,2,12,.55) 60%,transparent)}
 .tag{display:inline-block;font-size:12px;padding:3px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--mut);margin-bottom:8px}
 .gi h2{font-size:clamp(28px,6vw,38px);font-weight:900;line-height:1.3}
 .gi p{color:var(--mut);font-size:14px;line-height:1.8;margin:4px 0 14px}
 .play{display:inline-block;font-weight:800;font-size:15px;color:#160826;padding:9px 24px;border-radius:999px}
-.v .play{background:linear-gradient(90deg,#3ef0ff,#ff4fd8)}.m .play{background:linear-gradient(90deg,#ffc56b,#ff7ab6,#8f7bff)}
+.play{background:var(--btn)}
 .extras{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .pill{font:inherit;font-size:14px;color:var(--fg);text-decoration:none;padding:10px 20px;border-radius:999px;cursor:pointer;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);transition:.2s}
@@ -70,34 +74,20 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:#7ef3ff}
 <main>
   <div class="logo">Med<b>RAM</b> · ألعاب</div>
   <h1>ألعاب غريبة</h1>
-  <p class="lead">لعبتان من عالمين مختلفين. إحداهما تختبر أعصابك، والأخرى تختبر عقلك. مجانيتان، وتعملان في المتصفح ودون إنترنت.</p>
+  <p class="lead">ألعاب صغيرة من عوالم غريبة: بعضها يختبر أعصابك، وبعضها يختبر عقلك. كلها مجانية، وتعمل في المتصفح ودون إنترنت.</p>
 
-  <div class="games">
-    <a class="g v" href="/void/" aria-label="العب عين الفراغ">
-      <canvas width="420" height="340" data-art="void"></canvas>
-      <div class="gi"><span class="tag">أكشن · أعصاب</span>
-        <h2>عين الفراغ</h2>
-        <p>أنت روحٌ تطفو في فضاءٍ ينحني. اجمع الأرواح، واهرب من العيون الجائعة، وأطلق نبضاتٍ تمزّق العتمة.</p>
-        <span class="play">العب الآن ←</span></div>
-    </a>
-    <a class="g m" href="/mirror/" aria-label="العب خلف المرآة">
-      <canvas width="420" height="340" data-art="mirror"></canvas>
-      <div class="gi"><span class="tag">ألغاز · ٢٠ مرحلة</span>
-        <h2>خلف المرآة</h2>
-        <p>تتحكّم بروحٍ وظلّها المعكوس في آنٍ واحد، وعليكما الوصول معاً. هوّات وأبواب وشقوق… وهمسات.</p>
-        <span class="play">العب الآن ←</span></div>
-    </a>
+  <div class="shead"><h3>الألعاب</h3><span id="count"></span></div>
+  <div class="games" id="games">
+    <noscript><a class="pill" href="/void/">عين الفراغ</a> <a class="pill" href="/mirror/">خلف المرآة</a></noscript>
   </div>
 
   <div class="extras">
-    <a class="pill" id="apk" href="downloads/MedRAM-Games.apk" hidden download>⤓ حمّل تطبيق أندرويد (APK)</a>
     <button class="pill" id="inst" type="button" hidden>⤓ ثبّت الموقع على جهازك</button>
   </div>
 
   <div class="more">
     <h3>مشاريع أخرى</h3>
     <a class="soon" href="https://jellyarr.medram.win" style="text-decoration:none">Jellyarr — Jellyfin و*arr في تطبيق أندرويد واحد</a>
-    <span class="soon">ألعاب جديدة قريباً…</span>
   </div>
 
   <footer>© <span id="y"></span> MedRAM · <a href="https://github.com/MedRAM-RAM" rel="me">GitHub</a> · medram.win</footer>
@@ -106,6 +96,26 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:#7ef3ff}
 <script>
 (()=>{
 const T=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a);
+// ===== Game catalogue — to add a game, add one entry here (and an ART[...] drawing below, or use art:'soon').
+// Newest first. "new: true" shows a «جديدة» badge.
+const GAMES=[
+  {href:'/mirror/',title:'خلف المرآة',tag:'ألغاز · ٢٠ مرحلة',art:'mirror',new:true,
+   desc:'تتحكّم بروحٍ وظلّها المعكوس في آنٍ واحد، وعليكما الوصول معاً. هوّات وأبواب وشقوق… وهمسات.',
+   c1:'#8f7bff',glow:'rgba(143,123,255,.3)',btn:'linear-gradient(90deg,#ffc56b,#ff7ab6,#8f7bff)',
+   bg:'radial-gradient(circle at 30% 25%,rgba(255,190,100,.28),transparent 50%),radial-gradient(circle at 80% 70%,rgba(110,100,255,.35),transparent 55%),linear-gradient(160deg,#1c0f26,#080a26)'},
+  {href:'/void/',title:'عين الفراغ',tag:'أكشن · أعصاب',art:'void',
+   desc:'أنت روحٌ تطفو في فضاءٍ ينحني. اجمع الأرواح، واهرب من العيون الجائعة، وأطلق نبضاتٍ تمزّق العتمة.',
+   c1:'#ff4fd8',glow:'rgba(255,79,216,.28)',btn:'linear-gradient(90deg,#3ef0ff,#ff4fd8)',
+   bg:'radial-gradient(circle at 70% 25%,rgba(255,60,120,.35),transparent 55%),linear-gradient(160deg,#1b0926,#06020e)'},
+];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const box=document.getElementById('games');box.innerHTML='';
+for(const g of GAMES){const a=document.createElement('a');a.className='g';a.href=g.href;a.setAttribute('aria-label','العب '+g.title);
+  a.style.cssText=`--c1:${g.c1};--glow:${g.glow};--btn:${g.btn};--bgc:${g.bg}`;
+  a.innerHTML=`<canvas width="420" height="340" data-art="${g.art}"></canvas><div class="gi"><span class="tag"></span><h2></h2><p></p><span class="play">العب الآن ←</span></div>`+(g.new?'<span class="new">جديدة</span>':'');
+  a.querySelector('.tag').textContent=g.tag;a.querySelector('h2').textContent=g.title;a.querySelector('p').textContent=g.desc;box.appendChild(a)}
+{const d=document.createElement('div');d.className='g soon-card';d.innerHTML='<canvas width="420" height="220" data-art="soon"></canvas><div class="gi"><span class="tag">قيد الصنع</span><h2>لعبة جديدة قريباً…</h2><p>شيءٌ غريب يتشكّل في العتمة.</p></div>';box.appendChild(d)}
+{const n=GAMES.length;document.getElementById('count').textContent=n===1?'لعبة واحدة':n===2?'لعبتان':AR(n)+(n<11?' ألعاب':' لعبة')}
 // ---- starfield background ----
 const bg=document.getElementById('bg'),b=bg.getContext('2d');let W,H,D,stars=[];
 function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;bg.width=W*D;bg.height=H*D;
@@ -133,7 +143,7 @@ function art(A,t){const {c,x,k}=A,w=c.width,h=c.height;x.clearRect(0,0,w,h);
       const dx=px-X,dy=py-Y,d=Math.hypot(dx,dy)||1;
       x.fillStyle='#f6dbe6';x.beginPath();x.arc(X,Y,r,0,T);x.fill();x.strokeStyle='#a3355f';x.lineWidth=2;x.stroke();
       x.fillStyle='#18d0c0';x.beginPath();x.arc(X+dx/d*r*.35,Y+dy/d*r*.35,r*.48,0,T);x.fill();x.fillStyle='#000';x.beginPath();x.arc(X+dx/d*r*.4,Y+dy/d*r*.4,r*.24,0,T);x.fill()}
-  }else{
+  }else if(k==='mirror'){
     const cs=34,gap=36,ox=(w-(4*cs+gap+4*cs))/2,oy=h*.14,sh=Math.sin(t*1.5);
     for(let s=0;s<2;s++)for(let i=0;i<4;i++)for(let j=0;j<5;j++){const X=ox+s*(4*cs+gap)+i*cs,Y=oy+j*cs+(s?Math.sin(t*1.4+i+j)*1.5:0);
       x.fillStyle=s?((i+j)%2?'rgba(53,59,150,.7)':'rgba(44,49,130,.7)'):((i+j)%2?'rgba(106,61,100,.7)':'rgba(91,52,89,.7)');
@@ -148,6 +158,12 @@ function art(A,t){const {c,x,k}=A,w=c.width,h=c.height;x.clearRect(0,0,w,h);
     x.fillStyle='#fff8ec';x.beginPath();x.ellipse(px,py,5,11,0,0,T);x.fill();
     x.fillStyle='#07051a';x.strokeStyle='#8f7bff';x.lineWidth=1.5;x.beginPath();x.ellipse(qx,py,5,11,0,0,T);x.fill();x.stroke();
     x.fillStyle='#7ef3ff';x.fillRect(qx-3,py-5,2,2);x.fillRect(qx+1,py-5,2,2);
+  }else{ // 'soon': something forming in the dark
+    const cx=w*.5,cy=h*.38;x.globalCompositeOperation='lighter';
+    for(let i=0;i<26;i++){const a=i*T/26+t*.4,r=40+Math.sin(t*1.3+i)*14;const X=cx+Math.cos(a)*r*1.4,Y=cy+Math.sin(a)*r*.7;
+      x.fillStyle=`hsla(${(i*14+t*40)%360},90%,70%,.55)`;x.beginPath();x.arc(X,Y,2.2,0,T);x.fill()}
+    x.globalCompositeOperation='source-over';x.fillStyle='rgba(255,255,255,.75)';x.font='900 46px system-ui';x.textAlign='center';x.textBaseline='middle';
+    x.globalAlpha=.4+.3*Math.sin(t*2);x.fillText('؟',cx,cy);x.globalAlpha=1;
   }}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function frame(n){const t=n/1000;b.setTransform(D,0,0,D,0,0);
@@ -162,9 +178,6 @@ document.getElementById('y').textContent=new Date().getFullYear();
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('inst').hidden=false});
 document.getElementById('inst').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;document.getElementById('inst').hidden=true};
-// show APK link only on Android, and only if the file exists
-if(/android/i.test(navigator.userAgent)||new URLSearchParams(location.search).has('apk'))
-  fetch('downloads/MedRAM-Games.apk',{method:'HEAD'}).then(r=>{if(r.ok)document.getElementById('apk').hidden=false}).catch(()=>{});
 })();
 </script>
 </body>
